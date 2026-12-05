@@ -111,7 +111,7 @@ if __name__ == "__main__":
                     tile = numpy.frombuffer(
                         fObj.read(bins[j + i * 4]),
                         dtype = numpy.int16
-                    ).reshape(nrows, ncols)                                     # [m]
+                    ).reshape((nrows, ncols))                                   # [m]
 
                     # Fill map ...
                     elev[iy:iy + tile.shape[0], ix:ix + tile.shape[1]] = tile[:, :] # [m]
@@ -147,7 +147,7 @@ if __name__ == "__main__":
         # Load elevation map along with axes ...
         lon = numpy.fromfile("lon.bin", dtype = numpy.float64)                  # [rad]
         lat = numpy.fromfile("lat.bin", dtype = numpy.float64)                  # [rad]
-        scElev = numpy.fromfile("elev.bin", dtype = numpy.float64).reshape(lat.size, lon.size)  # [m]
+        scElev = numpy.fromfile("elev.bin", dtype = numpy.float64).reshape((lat.size, lon.size))    # [m]
 
     # **************************************************************************
 

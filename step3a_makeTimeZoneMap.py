@@ -113,7 +113,7 @@ if __name__ == "__main__":
         tmzn.tofile(bfile)
     else:
         # Load time zone map ...
-        tmzn = numpy.fromfile(bfile, dtype = numpy.float64).reshape(lat.size, lon.size) # [hr]
+        tmzn = numpy.fromfile(bfile, dtype = numpy.float64).reshape((lat.size, lon.size))   # [hr]
 
     # **************************************************************************
 

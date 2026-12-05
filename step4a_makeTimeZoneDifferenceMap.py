@@ -48,8 +48,8 @@ if __name__ == "__main__":
     # Load both time maps along with axes ...
     lon = numpy.fromfile("lon.bin", dtype = numpy.float64)                      # [rad]
     lat = numpy.fromfile("lat.bin", dtype = numpy.float64)                      # [rad]
-    diff = numpy.fromfile("noonDiff.bin", dtype = numpy.float64).reshape(lat.size, lon.size)    # [hr]
-    tmzn = numpy.fromfile("timeZone.bin", dtype = numpy.float64).reshape(lat.size, lon.size)    # [hr]
+    diff = numpy.fromfile("noonDiff.bin", dtype = numpy.float64).reshape((lat.size, lon.size))  # [hr]
+    tmzn = numpy.fromfile("timeZone.bin", dtype = numpy.float64).reshape((lat.size, lon.size))  # [hr]
 
     # **************************************************************************
 
@@ -78,7 +78,7 @@ if __name__ == "__main__":
         offs.tofile(bfile)
     else:
         # Load time zone difference map ...
-        offs = numpy.fromfile(bfile, dtype = numpy.float64).reshape(lat.size, lon.size) # [hr]
+        offs = numpy.fromfile(bfile, dtype = numpy.float64).reshape((lat.size, lon.size))   # [hr]
 
     # **************************************************************************
 

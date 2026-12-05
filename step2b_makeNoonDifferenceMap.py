@@ -56,7 +56,7 @@ if __name__ == "__main__":
     # Load elevation map along with axes ...
     lon = numpy.fromfile("lon.bin", dtype = numpy.float64)                      # [rad]
     lat = numpy.fromfile("lat.bin", dtype = numpy.float64)                      # [rad]
-    elev = numpy.fromfile("elev.bin", dtype = numpy.float64).reshape(lat.size, lon.size)    # [m]
+    elev = numpy.fromfile("elev.bin", dtype = numpy.float64).reshape((lat.size, lon.size))  # [m]
 
     # **************************************************************************
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
         diff.tofile(bfile)
     else:
         # Load difference map ...
-        diff = numpy.fromfile(bfile, dtype = numpy.float64).reshape(lat.size, lon.size) # [hr]
+        diff = numpy.fromfile(bfile, dtype = numpy.float64).reshape((lat.size, lon.size))   # [hr]
 
     # **************************************************************************
 

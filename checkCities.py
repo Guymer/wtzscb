@@ -58,8 +58,8 @@ if __name__ == "__main__":
     # Load axes and arrays ...
     lon = numpy.fromfile("lon.bin", dtype = numpy.float64)                      # [rad]
     lat = numpy.fromfile("lat.bin", dtype = numpy.float64)                      # [rad]
-    diff = numpy.fromfile("noonDiff.bin", dtype = numpy.float64).reshape(lat.size, lon.size)    # [hr]
-    tmzn = numpy.fromfile("timeZone.bin", dtype = numpy.float64).reshape(lat.size, lon.size)    # [hr]
+    diff = numpy.fromfile("noonDiff.bin", dtype = numpy.float64).reshape((lat.size, lon.size))  # [hr]
+    tmzn = numpy.fromfile("timeZone.bin", dtype = numpy.float64).reshape((lat.size, lon.size))  # [hr]
 
     # **************************************************************************
 
